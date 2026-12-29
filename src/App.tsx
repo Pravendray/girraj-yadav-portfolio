@@ -1999,6 +1999,20 @@ export default function App() {
                         className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-1.5 text-xs text-white"
                       />
                     </div>
+                    <div className="space-y-2.5">
+                      <input
+                        type="text"
+                        placeholder="Award image URL (Google Drive share link or direct image URL)"
+                        value={award.posterUrl || ""}
+                        onChange={(e) => {
+                          const next = [...awards];
+                          next[idx] = { ...next[idx], posterUrl: e.target.value };
+                          setData({ ...data, awards: next });
+                        }}
+                        className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-1.5 text-xs text-white"
+                      />
+                      {award.posterUrl && <img src={getPosterImageUrl(award.posterUrl)} alt="Award preview" className="w-24 aspect-[4/3] object-cover rounded-sm border border-white/10" />}
+                    </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       <input
                         type="text"
@@ -2034,6 +2048,17 @@ export default function App() {
                         className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-1.5 text-xs text-white"
                       />
                     </div>
+                    <textarea
+                      placeholder="Award details / description"
+                      value={award.note || ""}
+                      onChange={(e) => {
+                        const next = [...awards];
+                        next[idx] = { ...next[idx], note: e.target.value };
+                        setData({ ...data, awards: next });
+                      }}
+                      rows={3}
+                      className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white"
+                    />
                   </div>
                 ))}
               </div>
