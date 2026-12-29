@@ -195,17 +195,26 @@ function getPosterImageUrl(url) {
 // --- BESPOKE TYPOGRAPHIC POSTER ARTWORK ---
 function PosterArtwork({ film, className = "" }) {
   const [imgErr, setImgErr] = useState(false);
+  const [imgSrc, setImgSrc] = useState(() => getPosterImageUrl(film.posterUrl));
 
   useEffect(() => {
     setImgErr(false);
+    setImgSrc(getPosterImageUrl(film.posterUrl));
   }, [film.posterUrl]);
 
   if (film.posterUrl && !imgErr) {
     return (
       <img
-        src={getPosterImageUrl(film.posterUrl)}
+        src={imgSrc}
         alt={film.title}
-        onError={() => setImgErr(true)}
+        onError={() => {
+          const driveId = film.posterUrl.match(/drive\\.google\\.com\\/(?:file\\/d\\/|[^?]*[?&]id=)([a-zA-Z0-9_-]+)/)?.[1];
+          if (driveId && imgSrc.includes("drive.google.com/thumbnail")) {
+            setImgSrc(`https://drive.google.com/uc?export=view&id=${driveId}`);
+          } else {
+            setImgErr(true);
+          }
+        }}
         className={`w-full h-full object-cover ${className}`}
       />
     );
