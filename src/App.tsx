@@ -405,6 +405,7 @@ export default function App() {
   });
   const [activeRole, setActiveRole] = useState(null);
   const [activeFilm, setActiveFilm] = useState(null);
+  const [activeAward, setActiveAward] = useState(null);
   const [lightbox, setLightbox] = useState(null); // { title, subtitle, url, film }
   const [cmsOpen, setCmsOpen] = useState(false);
   const [cmsPage, setCmsPage] = useState("home");
@@ -617,7 +618,8 @@ export default function App() {
       year: "2026",
       filmTitle: "Resonance",
       filmId: "resonance",
-      note: ""
+      note: "",
+      posterUrl: ""
     };
     setData((prev) => ({ ...prev, awards: [...(prev.awards || []), newAward] }));
     showToast("New award added in CMS");
@@ -994,10 +996,10 @@ export default function App() {
               <span>LinkedIn</span>
               <IconArrowUpRight className="w-3 h-3" />
             </a>
-            <a href={`mailto:${data.profile.emailPersonal}`} className="hover:text-white transition-colors">
+            <a href={`mailto:${data.profile.emailPersonal}`} className="normal-case lowercase hover:text-white transition-colors">
               {data.profile.emailPersonal}
             </a>
-            <a href={`mailto:${data.profile.emailWork}`} className="hover:text-white transition-colors">
+            <a href={`mailto:${data.profile.emailWork}`} className="normal-case lowercase hover:text-white transition-colors">
               {data.profile.emailWork}
             </a>
             <a href={`tel:+91${data.profile.mobile}`} className="hover:text-white transition-colors">
@@ -1152,57 +1154,41 @@ export default function App() {
             </span>
           </FadeIn>
 
-          <div className="space-y-6">
-            {awards.map((award, idx) => {
-              const linkedFilm = films.find((f) => f.id === award.filmId);
-              return (
-                <FadeIn
-                  key={award.id || idx}
-                  delay={idx * 70}
-                  className="p-7 sm:p-10 rounded-sm border border-[#dedede] bg-[#f7f7f6] flex flex-col md:flex-row md:items-center justify-between gap-8"
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {awards.map((award, idx) => (
+              <FadeIn key={award.id || idx} delay={idx * 70}>
+                <button
+                  type="button"
+                  onClick={() => setActiveAward(award)}
+                  className="w-full h-full text-left group overflow-hidden rounded-sm border border-black/10 bg-[#f7f7f6] hover:border-[#92ADA4]/70 transition-all cursor-pointer"
                 >
-                  <div className="space-y-3 max-w-2xl">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span className="px-3 py-1 rounded-full bg-[#C8BE66]/15 border border-[#C8BE66]/40 text-[#DFD78A] text-[10px] uppercase tracking-[0.2em]">
-                        {award.category}
-                      </span>
-                      <span className="text-[11px] uppercase tracking-[0.18em] text-[#92ADA4]">
-                        {award.year}
-                      </span>
-                    </div>
-
-                    <h3 className="font-serif-editorial text-3xl sm:text-4xl text-white leading-tight">
-                      {award.title}
-                    </h3>
-
-                    <div className="text-sm text-[#BFD3CC] tracking-wide">
-                      {award.festival}
-                      {award.location ? ` · ${award.location}` : ""}
-                      {award.filmTitle ? ` — ` : ""}
-                      {award.filmTitle && (
-                        <span className="text-white font-medium">{award.filmTitle}</span>
-                      )}
-                    </div>
-
-                    {award.note && (
-                      <p className="text-xs sm:text-sm text-white/60 leading-relaxed pt-1">
-                        {award.note}
-                      </p>
+                  <div className="aspect-[4/3] bg-[#e9ece9] overflow-hidden">
+                    {award.posterUrl ? (
+                      <img
+                        src={getPosterImageUrl(award.posterUrl)}
+                        alt={award.title + " award"}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        onError={(event) => { event.currentTarget.style.display = "none"; }}
+                      />
+                    ) : (
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-3 text-[#71877e]">
+                        <IconAward className="w-10 h-10" />
+                        <span className="text-[10px] uppercase tracking-[0.22em]">Award image</span>
+                      </div>
                     )}
                   </div>
-
-                  {linkedFilm && (
-                    <button
-                      onClick={() => setActiveFilm(linkedFilm)}
-                      className="shrink-0 self-start md:self-center px-5 py-2.5 rounded-full bg-[#92ADA4]/15 hover:bg-[#92ADA4] text-[#DCE9E4] hover:text-[#0D1311] border border-[#92ADA4]/40 text-[11px] uppercase tracking-[0.18em] inline-flex items-center gap-2 transition-all cursor-pointer"
-                    >
-                      <span>View {linkedFilm.title}</span>
-                      <IconArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </FadeIn>
-              );
-            })}
+                  <div className="p-5 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[9px] uppercase tracking-[0.16em] text-[#687f75]">{award.category}</span>
+                      <span className="text-[10px] text-[#888]">{award.year}</span>
+                    </div>
+                    <h3 className="font-serif-editorial text-2xl text-[#171717] leading-tight">{award.title}</h3>
+                    <p className="text-xs text-[#666]">{award.festival}{award.location ? " · " + award.location : ""}</p>
+                    <span className="inline-block pt-1 text-[10px] uppercase tracking-[0.18em] text-[#687f75] border-b border-[#92ADA4]/50">View details ↗</span>
+                  </div>
+                </button>
+              </FadeIn>
+            ))}
           </div>
         </div>
       </section>
@@ -1397,13 +1383,13 @@ export default function App() {
             <div className="md:col-span-6 space-y-3 text-sm">
               <div className="flex justify-between border-b border-white/10 pb-2.5">
                 <span className="text-white/45 uppercase text-[11px] tracking-[0.18em]">Personal Mail</span>
-                <a href={`mailto:${data.profile.emailPersonal}`} className="text-white hover:text-[#92ADA4] transition-colors">
+                <a href={`mailto:${data.profile.emailPersonal}`} className="normal-case lowercase text-white hover:text-[#92ADA4] transition-colors">
                   {data.profile.emailPersonal}
                 </a>
               </div>
               <div className="flex justify-between border-b border-white/10 pb-2.5">
                 <span className="text-white/45 uppercase text-[11px] tracking-[0.18em]">Work Mail</span>
-                <a href={`mailto:${data.profile.emailWork}`} className="text-white hover:text-[#92ADA4] transition-colors">
+                <a href={`mailto:${data.profile.emailWork}`} className="normal-case lowercase text-white hover:text-[#92ADA4] transition-colors">
                   {data.profile.emailWork}
                 </a>
               </div>
@@ -1576,6 +1562,47 @@ export default function App() {
       )}
 
       {/* ================================================================= */}
+      {/* AWARD DETAILS */}
+      {activeAward && (
+        <div
+          onClick={() => setActiveAward(null)}
+          className="fixed inset-0 z-[70] bg-black/75 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#f7f7f6] text-[#171717] rounded-sm shadow-2xl animate-view-in"
+          >
+            <div className="flex items-center justify-between px-5 py-4 border-b border-black/10">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-[#687f75]">Award details</span>
+              <button onClick={() => setActiveAward(null)} className="w-8 h-8 rounded-full border border-black/15 flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+                <IconX className="w-4 h-4" />
+              </button>
+            </div>
+            {activeAward.posterUrl && (
+              <div className="max-h-[48vh] bg-[#e9ece9] flex justify-center overflow-hidden">
+                <img src={getPosterImageUrl(activeAward.posterUrl)} alt={activeAward.title + " award"} className="max-h-[48vh] w-full object-contain" />
+              </div>
+            )}
+            <div className="p-6 sm:p-9 space-y-5">
+              <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.18em] text-[#687f75]">
+                <span>{activeAward.category}</span><span>{activeAward.year}</span>
+              </div>
+              <h2 className="font-serif-editorial text-3xl sm:text-5xl leading-tight">{activeAward.title}</h2>
+              <p className="text-sm text-[#666]">{activeAward.festival}{activeAward.location ? " · " + activeAward.location : ""}{activeAward.filmTitle ? " · " + activeAward.filmTitle : ""}</p>
+              {activeAward.note && <p className="text-sm leading-relaxed text-[#444] border-t border-black/10 pt-5">{activeAward.note}</p>}
+              {films.find((film) => film.id === activeAward.filmId) && (
+                <button
+                  onClick={() => { const film = films.find((item) => item.id === activeAward.filmId); setActiveAward(null); setActiveFilm(film); }}
+                  className="px-5 py-2.5 rounded-full bg-[#92ADA4] text-[#102019] text-[10px] uppercase tracking-[0.18em] hover:bg-[#7f9e93] transition-colors"
+                >
+                  View {films.find((film) => film.id === activeAward.filmId).title}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ROLE SUMMARY DRAWER (WRITER | DIRECTOR | PRODUCER)                */}
       {/* ================================================================= */}
       {activeRole && (
