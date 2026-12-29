@@ -2008,8 +2008,16 @@ export default function App() {
 <>
 {/* JSON Import / Export */}
               <div className="pt-4 border-t border-white/10 space-y-4">
-                <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">
-                  Work Experience ({experiences.length})
+                <div className="flex items-center justify-between gap-3">
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">
+                    Work Experience ({experiences.length})
+                  </div>
+                  <button
+                    onClick={() => setData((prev) => ({ ...prev, experience: [...(prev.experience || []), { role: "New Role", project: "", period: "", duration: "", discipline: "", org: "", bullets: [], isLatest: false }] }))}
+                    className="px-3 py-1.5 rounded-full bg-[#92ADA4] text-[#0D1311] text-[10px] uppercase tracking-[0.16em]"
+                  >
+                    + Add Experience
+                  </button>
                 </div>
                 {experiences.map((exp, idx) => (
                   <div
