@@ -189,7 +189,7 @@ function getPosterImageUrl(url) {
   const openMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
   const id = fileMatch?.[1] || (trimmed.includes("drive.google.com") ? openMatch?.[1] : "");
   // Drive's thumbnail endpoint is more reliable for displaying shared images in <img> tags.
-  return id ? \`https://drive.google.com/thumbnail?id=\${id}&sz=w1200\` : trimmed;
+  return id ? "https://drive.google.com/thumbnail?id=" + id + "&sz=w1200" : trimmed;
 }
 
 // --- BESPOKE TYPOGRAPHIC POSTER ARTWORK ---
