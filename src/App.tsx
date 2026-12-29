@@ -418,8 +418,26 @@ export default function App() {
   const jsonFileRef = useRef(null);
 
   useEffect(() => {
-    safeSetStorage(STORAGE_KEY, JSON.stringify(data));
-  }, [data]);
+    fetch("/portfolio.json", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((published) => {
+        if (published?.profile && Array.isArray(published.films)) setData(published);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!isAdminRoute) return;
+    fetch("/api/auth/session")
+      .then((response) => response.ok ? response.json() : null)
+      .then((session) => {
+        if (session?.email === "p.yprav@gmail.com") {
+          setAdminUser({ email: session.email });
+          setCmsOpen(true);
+        }
+      })
+      .catch(() => {});
+  }, [isAdminRoute]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -601,6 +619,26 @@ export default function App() {
       awards: (prev.awards || []).filter((a) => a.id !== id)
     }));
     showToast("Award removed");
+  };
+
+  const [savingPortfolio, setSavingPortfolio] = useState(false);
+  const handleSavePortfolio = async () => {
+    setSavingPortfolio(true);
+    try {
+      const response = await fetch("/api/portfolio", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Save failed");
+      showToast("Saved to GitHub. Website redeployment started.");
+    } catch (error) {
+      showToast(error.message || "Could not save portfolio");
+    } finally {
+      setSavingPortfolio(false);
+    }
   };
 
   const handleExportJson = () => {
@@ -842,7 +880,7 @@ export default function App() {
                 <button onClick={() => setCmsOpen(true)} className="px-3.5 py-1.5 rounded-full bg-[#171717] hover:bg-[#333] text-white border border-[#171717] text-[10px] uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition-all cursor-pointer">
                   <IconEdit className="w-3 h-3" /><span>Edit / JSON</span>
                 </button>
-                <button onClick={() => { setAdminUser(null); setCmsOpen(false); }} className="text-[10px] uppercase tracking-[0.16em] text-[#777] hover:text-black">Sign out</button>
+                <button onClick={async () => { await fetch("/api/auth/session", { method: "POST" }); setAdminUser(null); setCmsOpen(false); }} className="text-[10px] uppercase tracking-[0.16em] text-[#777] hover:text-black">Sign out</button>
               </>
             )}
             <button
@@ -2096,6 +2134,13 @@ export default function App() {
 
               {/* JSON Import / Export */}
               <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+                <button
+                  onClick={handleSavePortfolio}
+                  disabled={savingPortfolio}
+                  className="px-4 py-2 rounded-full bg-white text-black hover:bg-zinc-200 disabled:opacity-50 text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {savingPortfolio ? "Saving…" : "Save changes"}
+                </button>
                 <button
                   onClick={handleExportJson}
                   className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs inline-flex items-center gap-1.5 cursor-pointer"
