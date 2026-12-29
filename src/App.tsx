@@ -406,6 +406,7 @@ export default function App() {
   const [activeRole, setActiveRole] = useState(null);
   const [activeFilm, setActiveFilm] = useState(null);
   const [activeAward, setActiveAward] = useState(null);
+  const [portfolioLoaded, setPortfolioLoaded] = useState(false);
   const [lightbox, setLightbox] = useState(null); // { title, subtitle, url, film }
   const [cmsOpen, setCmsOpen] = useState(false);
   const [cmsPage, setCmsPage] = useState("home");
@@ -431,7 +432,8 @@ export default function App() {
       .then((published) => {
         if (published?.profile && Array.isArray(published.films)) setData(published);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setPortfolioLoaded(true));
   }, []);
 
   useEffect(() => {
@@ -1074,6 +1076,11 @@ export default function App() {
             </div>
           </FadeIn>
 
+          {!portfolioLoaded ? (
+            <div className="py-20 text-center text-[10px] uppercase tracking-[0.22em] text-[#687f75]">
+              Loading selected projects…
+            </div>
+          ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10 sm:gap-x-7 sm:gap-y-12">
             {films.map((film, idx) => (
               <FadeIn key={film.id} delay={idx * 65} className="flex flex-col w-full max-w-[290px] mx-auto">
@@ -1126,6 +1133,7 @@ export default function App() {
               </FadeIn>
             ))}
           </div>
+          )}
         </div>
       </section>
       )}
