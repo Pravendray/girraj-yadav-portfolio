@@ -972,21 +972,6 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-4">
-              <button
-                onClick={() =>
-                  setLightbox({
-                    title: `${data.profile.name} — Showreel`,
-                    subtitle: "Writer · Director · Producer",
-                    url: data.profile.showreelUrl,
-                    film: null
-                  })
-                }
-                className="px-6 py-2.5 rounded-full bg-[#171717] text-white hover:bg-[#444] text-[11px] uppercase tracking-[0.2em] font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
-              >
-                <IconPlay className="w-3.5 h-3.5" />
-                <span>Showreel —</span>
-              </button>
-
             </div>
           </div>
         </div>
