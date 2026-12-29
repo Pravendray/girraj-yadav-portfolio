@@ -177,298 +177,9 @@ function parseVideoEmbed(url, { muted = false, autoplay = true, controls = true 
 }
 
 // --- COMPLETE VERIFIED DATA FOR GIRRAJ YADAV (ayushdeewan) ---
-const INITIAL_DATA = {
-  profile: {
-    name: "GIRRAJ YADAV",
-    handle: "ayushdeewan",
-    heroPortrait: "IMG_2735_2.jpg",
-    fallbackPortrait: "1.jpg",
-    showreelUrl: "https://youtu.be/PGnu5GWId3U?si=svNjHbb4vCvG_N-K",
-    linkedinUrl: "http://linkedin.com/in/girrajyadav30",
-    emailPersonal: "ayushgirraj@gmail.com",
-    emailWork: "directedby.gy.ftii@gmail.com",
-    mobile: "9993778581",
-    city: "Indore, MP",
-    baseNote: "Currently based in Pune, Maharashtra",
-    youtubePlaylistUrl: "https://www.youtube.com/playlist?list=PLCSRU2UMZ_JI",
-    youtubeChannelUrl: "https://www.youtube.com/@ayushdeewan",
-    aboutText:
-      "I am a Writer & Director trained at the Film and Television Institute of India (FTII), Pune in Direction and TV Production. Before joining FTII, I worked as an independent filmmaker and freelance video editor. Currently pursuing MA in Journalism and Electronic Media from IGNOU, after completing my Bachelors in Business Economics (Honours) from Aryabhatta College, University of Delhi, with a Minor in Psychology.",
-    tools: ["DaVinci Resolve", "Final Draft", "WriterDuet", "Avid", "Celtx"]
-  },
-  roleWork: {
-    Writer: [
-      {
-        title: "Resonance (15 Min Fiction)",
-        meta: "Screenplay · Winner, Jagat Murari Memorial Award (NFDC Lensight)",
-        url: "https://youtu.be/PGnu5GWId3U?si=svNjHbb4vCvG_N-K"
-      },
-      {
-        title: "The Archived Episode (5 Min Fiction)",
-        meta: "Writer & Director · FTII Pune",
-        url: "https://youtu.be/2gs-_TbI7hc?si=sPk_K6vxXMUjQsjq"
-      },
-      {
-        title: "Another Shift (Documentary)",
-        meta: "Research & Treatment · Pune Cremation Grounds",
-        url: "https://youtu.be/V2Af-sIvjik?si=r6TXMMuUbr1FDoqv"
-      }
-    ],
-    Director: [
-      {
-        title: "Resonance",
-        meta: "Writer & Director · 15 Min Fiction",
-        url: "https://youtu.be/PGnu5GWId3U?si=svNjHbb4vCvG_N-K"
-      },
-      {
-        title: "Another Shift",
-        meta: "Researcher & Director · Documentary",
-        url: "https://youtu.be/V2Af-sIvjik?si=r6TXMMuUbr1FDoqv"
-      },
-      {
-        title: "The Archived Episode",
-        meta: "Writer & Director · 5 Min Fiction",
-        url: "https://youtu.be/2gs-_TbI7hc?si=sPk_K6vxXMUjQsjq"
-      },
-      {
-        title: "Lost In Translation",
-        meta: "Researcher & Director · Documentary",
-        url: "https://youtu.be/XQPsCGmgdcQ?si=P3frEDQL7XyT2hh2"
-      },
-      {
-        title: "Phase",
-        meta: "Director · Short Film / Music Video",
-        url: "https://youtu.be/Z75NNaKDO8I?si=VFW0NIXVipBd4f9E"
-      }
-    ],
-    Producer: [
-      {
-        title: "FTII Replugged — Episode 1",
-        meta: "Creative Producer · Multicamera Studio Production ft. Alphons Joseph",
-        url: "https://www.youtube.com/@ayushdeewan"
-      },
-      {
-        title: "BAAIMANUS (Short Film)",
-        meta: "Executive Director's Assistant · Produced by Aesthete Productions",
-        url: "https://www.youtube.com/playlist?list=PLCSRU2UMZ_JI"
-      }
-    ]
-  },
-  films: [
-    {
-      id: "resonance",
-      title: "RESONANCE",
-      format: "15 Min Fiction · Writer & Director",
-      year: "FTII Pune",
-      posterUrl: "",
-      bgColor: "#92ADA4",
-      textColor: "#1C2622",
-      awardColor: "#5E6110",
-      mutedColor: "#2E3F39",
-      synopsis:
-        "Diagnosed with terminal colon cancer, an elderly physicist decides to quietly phase himself out of the life of his only grandson before the illness takes away his autonomy and dignity, while his grandson refuses to see caring for him as a sacrifice.",
-      award:
-        "Winner — Jagat Murari Memorial Award · Best Short Fiction Film at Lensight by NFDC in Mumbai",
-      credits:
-        "Written & Directed by Girraj Yadav · Cinematography: Rohit Kumar · Editing: Mimansha Singh · Sound Design: Hrithik Sunil · Poster: Ronak",
-      trailerUrl: "https://youtu.be/PGnu5GWId3U?si=svNjHbb4vCvG_N-K",
-      secretLinkUrl: "https://drive.google.com/file/d/1fWWaXKhzwASYoz_ieerUwWIMHb0bTtdN/view?usp=share_link",
-      secretLinkLabel: "Watch Full Film (Secret Screening Link)",
-      spotifyUrl: "https://open.spotify.com/track/4iOiEXUCSuMZHh0IuARtj3?si=DdlJ2xzzQQ-Kf6b9aggVQw&utm_source=copy-link",
-      spotifyLabel: "Listen to Resonance Theme on Spotify"
-    },
-    {
-      id: "another-shift",
-      title: "ANOTHER SHIFT",
-      format: "Documentary · Researcher & Director",
-      year: "FTII Pune",
-      posterUrl: "",
-      bgColor: "#A39382",
-      textColor: "#1E1B18",
-      awardColor: "#3B2D1F",
-      mutedColor: "#3E362E",
-      synopsis:
-        "Across two cremation grounds in Pune, three lives connected by fire and ash reveal how death, for those who work around it, becomes part of an ordinary day's labour.",
-      award: "",
-      credits:
-        "Researched & Directed by Girraj Yadav · Cinematography: Rohit Kumar · Editing: Moin Pathan · Sound: Umakant Jagtap",
-      trailerUrl: "https://youtu.be/V2Af-sIvjik?si=r6TXMMuUbr1FDoqv",
-      secretLinkUrl: "https://drive.google.com/file/d/1gnSBuj3gBgOiuwz0ADQckvSLkRtcQ3JC/view?usp=share_link",
-      secretLinkLabel: "Watch Full Film (Secret Screening Link)",
-      spotifyUrl: "",
-      spotifyLabel: ""
-    },
-    {
-      id: "the-archived-episode",
-      title: "THE ARCHIVED EPISODE",
-      format: "5 Min Fiction · Writer & Director",
-      year: "FTII Pune",
-      posterUrl: "",
-      bgColor: "#1B1214",
-      textColor: "#F3EAEB",
-      awardColor: "#E09B5A",
-      mutedColor: "#BCA7AB",
-      synopsis:
-        "An intimate exploration of memory, silence, and fragments left behind inside forgotten recordings.",
-      award: "",
-      credits: "Written & Directed by Girraj Yadav · FTII Pune",
-      trailerUrl: "https://youtu.be/2gs-_TbI7hc?si=sPk_K6vxXMUjQsjq",
-      secretLinkUrl: "https://drive.google.com/file/d/1e4LTRbCEnUghd9SfgZZuSfo8be4XXhAl/view?usp=share_link",
-      secretLinkLabel: "Watch Full Film (Secret Screening Link)",
-      spotifyUrl: "",
-      spotifyLabel: ""
-    },
-    {
-      id: "lost-in-translation",
-      title: "LOST IN TRANSLATION",
-      format: "Documentary · Researcher & Director",
-      year: "FTII Pune",
-      posterUrl: "",
-      bgColor: "#181A1F",
-      textColor: "#EEF2EF",
-      awardColor: "#E26D5A",
-      mutedColor: "#A9B2BC",
-      synopsis:
-        "A candid multi-voice documentary conversation unpacking language, nuance, cultural subtext, and how meaning transforms between speakers.",
-      award: "",
-      credits: "Researched & Directed by Girraj Yadav · FTII Pune",
-      trailerUrl: "https://youtu.be/XQPsCGmgdcQ?si=P3frEDQL7XyT2hh2",
-      secretLinkUrl: "",
-      secretLinkLabel: "",
-      spotifyUrl: "",
-      spotifyLabel: ""
-    },
-    {
-      id: "ftii-replugged",
-      title: "FTII REPLUGGED — EP 1",
-      format: "Multicamera Studio Production · Creative Producer",
-      year: "ft. Alphons Joseph",
-      posterUrl: "",
-      bgColor: "#101A24",
-      textColor: "#EBF1F6",
-      awardColor: "#7FB3E6",
-      mutedColor: "#A5B8C9",
-      synopsis:
-        "A live multicamera studio musical production featuring composer and vocalist Alphons Joseph. Produced from pre-production planning, scheduling, and cue sheets through live floor execution.",
-      award: "Creative Producer — Girraj Yadav",
-      credits:
-        "Creative Producer: Girraj Yadav · Featuring: Composer Alphons Joseph · Multicamera Studio Production, FTII Pune",
-      trailerUrl: "",
-      secretLinkUrl: "",
-      secretLinkLabel: "",
-      spotifyUrl: "",
-      spotifyLabel: ""
-    },
-      {
-        id: "phase",
-        title: "PHASE",
-        format: "Short Film / Music Video · Director",
-        year: "Independent",
-        posterUrl: "",
-        bgColor: "#15181C",
-        textColor: "#F2F4F7",
-        awardColor: "#E26D5A",
-        mutedColor: "#A9B2BC",
-        synopsis: "",
-        award: "",
-        credits: "Directed by Girraj Yadav",
-        trailerUrl: "",
-        secretLinkUrl: "",
-        secretLinkLabel: "",
-        spotifyUrl: "",
-        spotifyLabel: ""
-      }
-    ],
-    awards: [
-    {
-      id: "award-resonance-nfdc",
-      title: "Jagat Murari Memorial Award",
-      category: "Winner — Best Short Fiction Film",
-      festival: "Lensight by NFDC",
-      location: "Mumbai",
-      year: "2025 / 2026",
-      filmTitle: "Resonance",
-      filmId: "resonance",
-      note: "Awarded for Writing & Direction of the 15-minute FTII short fiction film Resonance."
-    }
-  ],
-  experience: [
-    {
-      role: "Executive Director's Assistant",
-      project: "BAAIMANUS — Short Film",
-      period: "Jan 2026 – Feb 2026",
-      duration: "2 Months",
-      discipline: "Direction",
-      org: "Produced by Aesthete Productions",
-      isLatest: true,
-      bullets: [
-        "Assisted Executive Director across pre-production planning and on-set execution.",
-        "Coordinated between departments during pre-production and production.",
-        "Supported flow, supervised script, floor management, and on-set execution plan."
-      ]
-    },
-    {
-      role: "Producer",
-      project: "Multicamera Studio Production — \"FTII: Replugged\"",
-      period: "2025 – 2026",
-      duration: "Studio Live",
-      discipline: "Production",
-      org: "FTII Pune · ft. Composer Alphons Joseph",
-      isLatest: false,
-      bullets: [
-        "Produced multicamera studio productions from pre-production planning to live floor execution.",
-        "Managed scheduling, cue sheets, camera coordination, and floor management.",
-        "Coordinated creative and technical teams during real-time productions under tight timelines.",
-        "Collaborated on a live performance production featuring composer Alphons Joseph."
-      ]
-    },
-    {
-      role: "Video Editor",
-      project: "Documentary Scheme Films",
-      period: "Jan 2025 – Feb 2025",
-      duration: "2 Months",
-      discipline: "Editing",
-      org: "Zila Panchayat, Ashoknagar (MP)",
-      isLatest: false,
-      bullets: [
-        "Edited documentary-style videos highlighting rural government scheme implementation and outcomes."
-      ]
-    },
-    {
-      role: "Video Editor",
-      project: "Digital & Social Productions",
-      period: "Nov 2024 – Jan 2025",
-      duration: "3 Months",
-      discipline: "Editing",
-      org: "Gupshup With Ravindra (YouTube)",
-      isLatest: false,
-      bullets: [
-        "Led editing and creative execution for digital and social media video content across multiple productions.",
-        "Assisted in production planning, shoot coordination, and post-production workflows."
-      ]
-    }
-  ],
-  education: [
-    {
-      degree: "Post Graduate Diploma in Direction and TV Production",
-      period: "Feb 2025 – May 2026",
-      school: "Film and Television Institute of India (FTII), Pune",
-      note: "Direction, multicamera studio execution, documentary & short-format narrative filmmaking."
-    },
-    {
-      degree: "Bachelor of Arts (Honours) Business Economics",
-      period: "Aug 2021 – Aug 2024",
-      school: "Aryabhatta College, University of Delhi",
-      note: "Completed with a Minor degree in Psychology."
-    },
-    {
-      degree: "MA in Journalism and Electronic Media",
-      period: "Currently Pursuing",
-      school: "IGNOU",
-      note: "Broadcast journalism, electronic media workflows, and mass communication."
-    }
-  ]
-};
+import INITIAL_DATA from "./data/portfolio.json";
+
+
 
 // Convert common Google Drive sharing links into image-display URLs.
 function getPosterImageUrl(url) {
@@ -695,6 +406,10 @@ export default function App() {
   const [activeFilm, setActiveFilm] = useState(null);
   const [lightbox, setLightbox] = useState(null); // { title, subtitle, url, film }
   const [cmsOpen, setCmsOpen] = useState(false);
+  const isAdminRoute = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "") === "/admin";
+  const [adminUser, setAdminUser] = useState(null);
+  const [adminLoginError, setAdminLoginError] = useState("");
+  const [adminLoginLoading, setAdminLoginLoading] = useState(false);
   const [expandedExp, setExpandedExp] = useState(0);
   const [expFilter, setExpFilter] = useState("All");
   const [toast, setToast] = useState(null);
@@ -703,8 +418,26 @@ export default function App() {
   const jsonFileRef = useRef(null);
 
   useEffect(() => {
-    safeSetStorage(STORAGE_KEY, JSON.stringify(data));
-  }, [data]);
+    fetch("/portfolio.json", { cache: "no-store" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((published) => {
+        if (published?.profile && Array.isArray(published.films)) setData(published);
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!isAdminRoute) return;
+    fetch("/api/auth/session")
+      .then((response) => response.ok ? response.json() : null)
+      .then((session) => {
+        if (session?.email === "p.yprav@gmail.com") {
+          setAdminUser({ email: session.email });
+          setCmsOpen(true);
+        }
+      })
+      .catch(() => {});
+  }, [isAdminRoute]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -741,6 +474,48 @@ export default function App() {
       document.body.style.overflow = "";
     };
   }, [activeFilm, activeRole, lightbox, cmsOpen]);
+
+  useEffect(() => {
+    if (!isAdminRoute || adminUser) return;
+    let cancelled = false;
+    const loadGoogleIdentity = () => {
+      if (cancelled || !window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+        callback: async (response) => {
+          setAdminLoginLoading(true);
+          setAdminLoginError("");
+          try {
+            const result = await fetch("/api/auth/google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ credential: response.credential })
+            });
+            const payload = await result.json();
+            if (!result.ok || !payload.email) throw new Error(payload.error || "Google sign-in could not be verified.");
+            setAdminUser({ email: payload.email });
+            setCmsOpen(true);
+          } catch (error) {
+            setAdminLoginError(error.message || "Unable to sign in. Please try again.");
+          } finally {
+            setAdminLoginLoading(false);
+          }
+        }
+      });
+      const button = document.getElementById("google-admin-signin");
+      if (button) window.google.accounts.id.renderButton(button, { theme: "outline", size: "large", shape: "pill", text: "signin_with", width: 280 });
+    };
+    if (window.google?.accounts?.id) loadGoogleIdentity();
+    else {
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      script.onload = loadGoogleIdentity;
+      document.head.appendChild(script);
+    }
+    return () => { cancelled = true; };
+  }, [isAdminRoute, adminUser]);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -846,6 +621,26 @@ export default function App() {
     showToast("Award removed");
   };
 
+  const [savingPortfolio, setSavingPortfolio] = useState(false);
+  const handleSavePortfolio = async () => {
+    setSavingPortfolio(true);
+    try {
+      const response = await fetch("/api/portfolio", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(data)
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Save failed");
+      showToast("Saved to GitHub. Website redeployment started.");
+    } catch (error) {
+      showToast(error.message || "Could not save portfolio");
+    } finally {
+      setSavingPortfolio(false);
+    }
+  };
+
   const handleExportJson = () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
@@ -920,6 +715,22 @@ export default function App() {
         return "bg-white/10 text-zinc-200 border-white/20";
     }
   };
+
+  if (isAdminRoute && !adminUser) {
+    return (
+      <main className="min-h-screen bg-[#f7f7f6] text-[#171717] flex items-center justify-center px-6">
+        <section className="w-full max-w-md bg-white border border-black/10 rounded-xl p-8 sm:p-10 shadow-sm text-center">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-[#777] mb-4">Girraj Yadav · Portfolio</p>
+          <h1 className="font-serif-editorial text-3xl mb-2">Admin sign in</h1>
+          <p className="text-sm text-[#777] mb-8">Sign in with the authorised Google account to manage this portfolio.</p>
+          <div id="google-admin-signin" className="flex justify-center min-h-10" />
+          {adminLoginLoading && <p className="text-xs text-[#777] mt-4">Verifying your account…</p>}
+          {adminLoginError && <p role="alert" className="text-sm text-red-700 mt-4">{adminLoginError}</p>}
+          <a href="/" className="inline-block mt-8 text-xs uppercase tracking-[0.16em] text-[#777] hover:text-black">Back to public website</a>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white text-[#171717] antialiased selection:bg-[#171717] selection:text-white">
@@ -1063,13 +874,15 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={() => setCmsOpen(true)}
-              className="px-3.5 py-1.5 rounded-full bg-[#171717] hover:bg-[#333] text-white hover:text-white border border-[#171717] text-[10px] uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition-all cursor-pointer"
-            >
-              <IconEdit className="w-3 h-3" />
-              <span>Edit / JSON</span>
-            </button>
+            {adminUser && (
+              <>
+                <span className="hidden sm:inline text-[10px] text-[#777]">{adminUser.email}</span>
+                <button onClick={() => setCmsOpen(true)} className="px-3.5 py-1.5 rounded-full bg-[#171717] hover:bg-[#333] text-white border border-[#171717] text-[10px] uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                  <IconEdit className="w-3 h-3" /><span>Edit / JSON</span>
+                </button>
+                <button onClick={async () => { await fetch("/api/auth/session", { method: "POST" }); setAdminUser(null); setCmsOpen(false); }} className="text-[10px] uppercase tracking-[0.16em] text-[#777] hover:text-black">Sign out</button>
+              </>
+            )}
             <button
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label="Toggle Menu"
@@ -2321,6 +2134,13 @@ export default function App() {
 
               {/* JSON Import / Export */}
               <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
+                <button
+                  onClick={handleSavePortfolio}
+                  disabled={savingPortfolio}
+                  className="px-4 py-2 rounded-full bg-white text-black hover:bg-zinc-200 disabled:opacity-50 text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  {savingPortfolio ? "Saving…" : "Save changes"}
+                </button>
                 <button
                   onClick={handleExportJson}
                   className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs inline-flex items-center gap-1.5 cursor-pointer"
