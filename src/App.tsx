@@ -432,8 +432,10 @@ export default function App() {
       .then((session) => {
         if (session?.email === "p.yprav@gmail.com") {
           setAdminUser({ email: session.email });
-          setCmsPage(currentPage);
-          setCmsOpen(true);
+          if (isAdminRoute) {
+            setCmsPage(currentPage);
+            setCmsOpen(true);
+          }
         }
       })
       .catch(() => {});
