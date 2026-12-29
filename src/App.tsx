@@ -406,6 +406,7 @@ export default function App() {
   const [activeFilm, setActiveFilm] = useState(null);
   const [lightbox, setLightbox] = useState(null); // { title, subtitle, url, film }
   const [cmsOpen, setCmsOpen] = useState(false);
+  const [cmsPage, setCmsPage] = useState("home");
   const isAdminRoute = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "") === "/admin";
   const [adminUser, setAdminUser] = useState(null);
   const [adminLoginError, setAdminLoginError] = useState("");
