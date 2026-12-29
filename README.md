@@ -1,4 +1,7 @@
-# React + TypeScript + Vite
+# girraj-yadav-portfolio
+Official portfolio website of Girraj Yadav
+
+## React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
