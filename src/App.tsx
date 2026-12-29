@@ -208,7 +208,7 @@ function PosterArtwork({ film, className = "" }) {
         src={imgSrc}
         alt={film.title}
         onError={() => {
-          const driveId = film.posterUrl.match(/drive\\.google\\.com\\/(?:file\\/d\\/|[^?]*[?&]id=)([a-zA-Z0-9_-]+)/)?.[1];
+          const driveId = film.posterUrl.match(/drive\.google\.com\/(?:file\/d\/|[^?]*[?&]id=)([a-zA-Z0-9_-]+)/)?.[1];
           if (driveId && imgSrc.includes("drive.google.com/thumbnail")) {
             setImgSrc(`https://drive.google.com/uc?export=view&id=${driveId}`);
           } else {
