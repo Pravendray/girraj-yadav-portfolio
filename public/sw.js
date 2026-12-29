@@ -1,11 +1,20 @@
-const POSTER_CACHE = "girraj-portfolio-posters-v1";
+const POSTER_CACHE = "girraj-portfolio-posters-v2";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil((async () => {
+    // Remove the earlier cache version so old failed entries are not reused.
+    const keys = await caches.keys();
+    await Promise.all(
+      keys
+        .filter((key) => key.startsWith("girraj-portfolio-posters-") && key !== POSTER_CACHE)
+        .map((key) => caches.delete(key))
+    );
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener("fetch", (event) => {
@@ -20,20 +29,42 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith((async () => {
-    const cache = await caches.open(POSTER_CACHE);
-    const cached = await cache.match(event.request);
-    if (cached) return cached;
+    let cache = null;
 
     try {
-      const response = await fetch(event.request);
-      // Google Drive thumbnail responses may be opaque because they are cross-origin.
-      // Opaque responses can still be stored and replayed by the service worker.
-      if (response.ok || response.type === "opaque") {
-        await cache.put(event.request, response.clone());
-      }
-      return response;
+      cache = await caches.open(POSTER_CACHE);
+      const cached = await cache.match(event.request);
+      if (cached) return cached;
     } catch (error) {
+      // Cache access is an enhancement; never block the original image request.
+    }
+
+    let response;
+    try {
+      response = await fetch(event.request);
+    } catch (error) {
+      // If the network fails, make one last attempt to use an older cached copy.
+      if (cache) {
+        try {
+          const cached = await cache.match(event.request);
+          if (cached) return cached;
+        } catch (cacheError) {
+          // Ignore cache failures and return a normal network error response.
+        }
+      }
       return new Response("", { status: 504, statusText: "Poster unavailable" });
     }
+
+    // Store successful or opaque cross-origin image responses when possible.
+    // A storage failure must not prevent the fetched poster from displaying.
+    if (cache && (response.ok || response.type === "opaque")) {
+      try {
+        await cache.put(event.request, response.clone());
+      } catch (error) {
+        // Keep using the network response even when persistent caching is unavailable.
+      }
+    }
+
+    return response;
   })());
 });
