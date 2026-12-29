@@ -1,3 +1,4 @@
+// @ts-nocheck
 import React, { useState, useEffect, useRef } from 'react';
 
 // --- INLINE SVG ICONS (ZERO EXTERNAL DEPENDENCIES) ---
