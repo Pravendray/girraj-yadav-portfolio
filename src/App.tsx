@@ -695,6 +695,10 @@ export default function App() {
   const [activeFilm, setActiveFilm] = useState(null);
   const [lightbox, setLightbox] = useState(null); // { title, subtitle, url, film }
   const [cmsOpen, setCmsOpen] = useState(false);
+  const isAdminRoute = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "") === "/admin";
+  const [adminUser, setAdminUser] = useState(null);
+  const [adminLoginError, setAdminLoginError] = useState("");
+  const [adminLoginLoading, setAdminLoginLoading] = useState(false);
   const [expandedExp, setExpandedExp] = useState(0);
   const [expFilter, setExpFilter] = useState("All");
   const [toast, setToast] = useState(null);
@@ -741,6 +745,48 @@ export default function App() {
       document.body.style.overflow = "";
     };
   }, [activeFilm, activeRole, lightbox, cmsOpen]);
+
+  useEffect(() => {
+    if (!isAdminRoute || adminUser) return;
+    let cancelled = false;
+    const loadGoogleIdentity = () => {
+      if (cancelled || !window.google?.accounts?.id) return;
+      window.google.accounts.id.initialize({
+        client_id: import.meta.env.VITE_GOOGLE_CLIENT_ID,
+        callback: async (response) => {
+          setAdminLoginLoading(true);
+          setAdminLoginError("");
+          try {
+            const result = await fetch("/api/auth/google", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ credential: response.credential })
+            });
+            const payload = await result.json();
+            if (!result.ok || !payload.email) throw new Error(payload.error || "Google sign-in could not be verified.");
+            setAdminUser({ email: payload.email });
+            setCmsOpen(true);
+          } catch (error) {
+            setAdminLoginError(error.message || "Unable to sign in. Please try again.");
+          } finally {
+            setAdminLoginLoading(false);
+          }
+        }
+      });
+      const button = document.getElementById("google-admin-signin");
+      if (button) window.google.accounts.id.renderButton(button, { theme: "outline", size: "large", shape: "pill", text: "signin_with", width: 280 });
+    };
+    if (window.google?.accounts?.id) loadGoogleIdentity();
+    else {
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      script.onload = loadGoogleIdentity;
+      document.head.appendChild(script);
+    }
+    return () => { cancelled = true; };
+  }, [isAdminRoute, adminUser]);
 
   const showToast = (msg) => {
     setToast(msg);
@@ -921,6 +967,22 @@ export default function App() {
     }
   };
 
+  if (isAdminRoute && !adminUser) {
+    return (
+      <main className="min-h-screen bg-[#f7f7f6] text-[#171717] flex items-center justify-center px-6">
+        <section className="w-full max-w-md bg-white border border-black/10 rounded-xl p-8 sm:p-10 shadow-sm text-center">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-[#777] mb-4">Girraj Yadav · Portfolio</p>
+          <h1 className="font-serif-editorial text-3xl mb-2">Admin sign in</h1>
+          <p className="text-sm text-[#777] mb-8">Sign in with the authorised Google account to manage this portfolio.</p>
+          <div id="google-admin-signin" className="flex justify-center min-h-10" />
+          {adminLoginLoading && <p className="text-xs text-[#777] mt-4">Verifying your account…</p>}
+          {adminLoginError && <p role="alert" className="text-sm text-red-700 mt-4">{adminLoginError}</p>}
+          <a href="/" className="inline-block mt-8 text-xs uppercase tracking-[0.16em] text-[#777] hover:text-black">Back to public website</a>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-white text-[#171717] antialiased selection:bg-[#171717] selection:text-white">
       <style>{`
@@ -1063,13 +1125,15 @@ export default function App() {
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <button
-              onClick={() => setCmsOpen(true)}
-              className="px-3.5 py-1.5 rounded-full bg-[#171717] hover:bg-[#333] text-white hover:text-white border border-[#171717] text-[10px] uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition-all cursor-pointer"
-            >
-              <IconEdit className="w-3 h-3" />
-              <span>Edit / JSON</span>
-            </button>
+            {adminUser && (
+              <>
+                <span className="hidden sm:inline text-[10px] text-[#777]">{adminUser.email}</span>
+                <button onClick={() => setCmsOpen(true)} className="px-3.5 py-1.5 rounded-full bg-[#171717] hover:bg-[#333] text-white border border-[#171717] text-[10px] uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                  <IconEdit className="w-3 h-3" /><span>Edit / JSON</span>
+                </button>
+                <button onClick={() => { setAdminUser(null); setCmsOpen(false); }} className="text-[10px] uppercase tracking-[0.16em] text-[#777] hover:text-black">Sign out</button>
+              </>
+            )}
             <button
               onClick={() => setMobileNavOpen((v) => !v)}
               aria-label="Toggle Menu"
