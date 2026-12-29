@@ -406,6 +406,7 @@ export default function App() {
   const [activeFilm, setActiveFilm] = useState(null);
   const [lightbox, setLightbox] = useState(null); // { title, subtitle, url, film }
   const [cmsOpen, setCmsOpen] = useState(false);
+  const [cmsPage, setCmsPage] = useState("home");
   const isAdminRoute = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "") === "/admin";
   const [adminUser, setAdminUser] = useState(null);
   const [adminLoginError, setAdminLoginError] = useState("");
@@ -432,6 +433,7 @@ export default function App() {
       .then((session) => {
         if (session?.email === "p.yprav@gmail.com") {
           setAdminUser({ email: session.email });
+          setCmsPage(currentPage);
           setCmsOpen(true);
         }
       })
@@ -876,8 +878,8 @@ export default function App() {
             {adminUser && (
               <>
                 <span className="hidden sm:inline text-[10px] text-[#777]">{adminUser.email}</span>
-                <button onClick={() => setCmsOpen(true)} className="px-3.5 py-1.5 rounded-full bg-[#171717] hover:bg-[#333] text-white border border-[#171717] text-[10px] uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition-all cursor-pointer">
-                  <IconEdit className="w-3 h-3" /><span>Edit / JSON</span>
+                <button onClick={() => { setCmsPage(currentPage); setCmsOpen(true); }} className="px-3.5 py-1.5 rounded-full bg-[#171717] hover:bg-[#333] text-white border border-[#171717] text-[10px] uppercase tracking-[0.18em] inline-flex items-center gap-1.5 transition-all cursor-pointer">
+                  <IconEdit className="w-3 h-3" /><span>Edit This Page</span>
                 </button>
                 <button onClick={async () => { await fetch("/api/auth/session", { method: "POST" }); setAdminUser(null); setCmsOpen(false); }} className="text-[10px] uppercase tracking-[0.16em] text-[#777] hover:text-black">Sign out</button>
               </>
@@ -1720,9 +1722,9 @@ export default function App() {
           >
             <div className="px-6 py-5 border-b border-white/10 flex items-center justify-between">
               <div>
-                <h3 className="font-serif-editorial text-2xl">Edit & JSON CMS</h3>
+                <h3 className="font-serif-editorial text-2xl">Edit {navItems.find((item) => item.page === cmsPage)?.label || "Page"}</h3>
                 <p className="text-[11px] text-white/45 mt-0.5">
-                  Edit profile, add/update films, upload posters, or export/import JSON.
+                  Only the content belonging to this page is shown here.
                 </p>
               </div>
               <button
@@ -1737,6 +1739,8 @@ export default function App() {
               {/* Profile Details */}
               <div className="space-y-3">
                 <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">Profile & Contact</div>
+{cmsPage === "home" && (
+<>
                 <input
                   type="text"
                   placeholder="Showreel URL"
@@ -1801,6 +1805,8 @@ export default function App() {
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+</>
+)}d-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="text"
                     placeholder="Personal Mail"
@@ -1842,6 +1848,9 @@ export default function App() {
                 </div>
                                 <textarea
                   rows={4}
+</>
+)}ea
+                  rows={4}
                   value={data.profile.aboutText}
                   onChange={(e) =>
                     setData({
@@ -1854,8 +1863,12 @@ export default function App() {
                   }
                   className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-sm text-white focus:outline-none focus:border-white/30"
                  />
+</>
+)}
                 </div>
 
+{cmsPage === "filmography" && (
+<>
 {/* Complete Filmography CMS */}
 <div className="pt-4 border-t border-white/10 space-y-4">
   <div className="flex items-center justify-between gap-3">
@@ -1962,6 +1975,10 @@ export default function App() {
 </div>
 
                 {/* Awards CMS */}
+</>
+)}ds" && (
+<>
+{/* Awards CMS */}
                 <div className="pt-4 border-t border-white/10 space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] uppercase tracking-[0.2em] text-white/45">
@@ -2065,6 +2082,10 @@ export default function App() {
               </div>
 
               {/* JSON Import / Export */}
+</>
+)} (
+<>
+{/* JSON Import / Export */}
               <div className="pt-4 border-t border-white/10 space-y-4">
                 <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">
                   Work Experience ({experiences.length})
@@ -2141,6 +2162,8 @@ export default function App() {
               </div>
 
               {/* JSON Import / Export */}
+</>
+)}
               <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
                 <button
                   onClick={handleSavePortfolio}
