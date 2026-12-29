@@ -986,7 +986,7 @@ export default function App() {
                 <React.Fragment key={role}>
                   <button
                     onClick={() => setActiveRole(role)}
-                    className="hover:text-[#92ADA4] border-b border-transparent hover:border-[#92ADA4] pb-0.5 transition-colors cursor-pointer"
+                    className="!bg-transparent bg-transparent appearance-none border-0 border-b border-transparent hover:border-[#92ADA4] pb-0.5 text-inherit hover:text-[#92ADA4] focus:!bg-transparent active:!bg-transparent focus-visible:outline-none transition-colors cursor-pointer"
                   >
                     {role}
                   </button>
