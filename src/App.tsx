@@ -797,12 +797,6 @@ export default function App() {
         #experience [class*="bg-[#111111]"] { background: #fff !important; }
         #about [class*="text-[#F5EDE8]"], #about [class*="text-[#F5EDE8]/"] { color: #555 !important; }
 
-        /* Contrast fixes for the light editorial theme. */
-        #hero button:first-of-type,
-        #hero button:first-of-type span,
-        #hero button:first-of-type svg { color: #fff !important; }
-        #hero button:first-of-type { background: #171717 !important; border-color: #171717 !important; }
-        #hero button:first-of-type:hover { background: #3a3a3a !important; }
         #hero > div:last-child { color: #666 !important; }
         #hero > div:last-child a { color: #555 !important; }
 
