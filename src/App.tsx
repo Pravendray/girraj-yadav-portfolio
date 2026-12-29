@@ -419,6 +419,12 @@ export default function App() {
   const jsonFileRef = useRef(null);
 
   useEffect(() => {
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    }
+  }, []);
+
+  useEffect(() => {
     fetch("/portfolio.json", { cache: "no-store" })
       .then((response) => response.ok ? response.json() : null)
       .then((published) => {
