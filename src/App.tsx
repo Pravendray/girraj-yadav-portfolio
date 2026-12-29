@@ -406,7 +406,6 @@ export default function App() {
   const [activeFilm, setActiveFilm] = useState(null);
   const [lightbox, setLightbox] = useState(null); // { title, subtitle, url, film }
   const [cmsOpen, setCmsOpen] = useState(false);
-  const [cmsPage, setCmsPage] = useState("home");
   const isAdminRoute = typeof window !== "undefined" && window.location.pathname.replace(/\/$/, "") === "/admin";
   const [adminUser, setAdminUser] = useState(null);
   const [adminLoginError, setAdminLoginError] = useState("");
@@ -427,7 +426,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (!isAdminRoute) return;
     fetch("/api/auth/session")
       .then((response) => response.ok ? response.json() : null)
       .then((session) => {
@@ -495,6 +493,7 @@ export default function App() {
             const payload = await result.json();
             if (!result.ok || !payload.email) throw new Error(payload.error || "Google sign-in could not be verified.");
             setAdminUser({ email: payload.email });
+            setCmsPage(currentPage);
             setCmsOpen(true);
           } catch (error) {
             setAdminLoginError(error.message || "Unable to sign in. Please try again.");
@@ -1740,55 +1739,39 @@ export default function App() {
               {cmsPage === "home" && (
                 <div className="space-y-4">
                   <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">Homepage</div>
-                  <input type="text" placeholder="Showreel URL" value={data.profile.showreelUrl || ""}
-                    onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, showreelUrl: e.target.value } }))}
-                    className="w-full rounded-sm bg-black/50 border border-white/15 px-3.5 py-2 text-xs text-white" />
+                  <input type="text" placeholder="Showreel URL" value={data.profile.showreelUrl || ""} onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, showreelUrl: e.target.value } }))} className="w-full rounded-sm bg-black/50 border border-white/15 px-3.5 py-2 text-xs text-white" />
                   <div className="p-4 rounded-sm bg-white/[0.03] border border-white/10 space-y-3">
                     <div className="text-[10px] uppercase tracking-[0.18em] text-white/45">Homepage Hero</div>
                     <label className="flex items-center justify-between gap-4 text-xs text-white/80 cursor-pointer">
                       <span><span className="block">Auto-Reel background</span><span className="block text-[10px] text-white/40 mt-1">When enabled, the showreel plays silently behind the homepage introduction.</span></span>
-                      <input type="checkbox" checked={Boolean(data.profile.autoShowreel)}
-                        onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, autoShowreel: e.target.checked } }))}
-                        className="h-4 w-4 accent-[#92ADA4] shrink-0" />
+                      <input type="checkbox" checked={Boolean(data.profile.autoShowreel)} onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, autoShowreel: e.target.checked } }))} className="h-4 w-4 accent-[#92ADA4] shrink-0" />
                     </label>
                     <div className="space-y-2">
                       <div className="text-xs text-white/80">Main profile photo</div>
                       {data.profile.heroPortrait && <img src={data.profile.heroPortrait} alt="Current homepage profile" className="w-24 h-24 object-cover object-top rounded-sm border border-white/10" />}
-                      <input ref={heroFileRef} type="file" accept="image/jpeg,image/png,image/webp"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file && file.size > 3 * 1024 * 1024) { showToast("Please choose an image smaller than 3 MB"); e.target.value = ""; return; }
-                          handleUploadImageFile(file, (url) => {
-                            setData((prev) => ({ ...prev, profile: { ...prev.profile, heroPortrait: url } }));
-                            showToast("Profile photo updated. Save changes to publish it.");
-                          });
-                          e.target.value = "";
-                        }}
-                        className="block w-full text-[10px] text-white/55 file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-2 file:text-[10px] file:font-medium file:text-black" />
+                      <input ref={heroFileRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file && file.size > 3 * 1024 * 1024) { showToast("Please choose an image smaller than 3 MB"); e.target.value = ""; return; }
+                        handleUploadImageFile(file, (url) => { setData((prev) => ({ ...prev, profile: { ...prev.profile, heroPortrait: url } })); showToast("Profile photo updated. Save changes to publish it."); });
+                        e.target.value = "";
+                      }} className="block w-full text-[10px] text-white/55 file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-2 file:text-[10px] file:font-medium file:text-black" />
                       <p className="text-[10px] text-white/40">JPG, PNG or WebP. Maximum 3 MB. Save changes to publish.</p>
                     </div>
                   </div>
                 </div>
               )}
-
               {cmsPage === "about" && (
                 <div className="space-y-3">
                   <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">About</div>
-                  <textarea rows={7} placeholder="About text" value={data.profile.aboutText || ""}
-                    onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, aboutText: e.target.value } }))}
-                    className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-sm text-white" />
+                  <textarea rows={7} placeholder="About text" value={data.profile.aboutText || ""} onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, aboutText: e.target.value } }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-sm text-white" />
                   <div className="text-[10px] uppercase tracking-[0.18em] text-white/45">Tools & Software</div>
-                  {(data.profile.tools || []).map((tool, idx) => (
-                    <div key={idx} className="flex gap-2">
-                      <input value={tool} onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, tools: prev.profile.tools.map((item, i) => i === idx ? e.target.value : item) } }))}
-                        className="flex-1 rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
-                      <button onClick={() => setData((prev) => ({ ...prev, profile: { ...prev.profile, tools: prev.profile.tools.filter((_, i) => i !== idx) } }))} className="px-3 text-xs text-red-300">Remove</button>
-                    </div>
-                  ))}
+                  {(data.profile.tools || []).map((tool, idx) => <div key={idx} className="flex gap-2">
+                    <input value={tool} onChange={(e) => setData((prev) => ({ ...prev, profile: { ...prev.profile, tools: prev.profile.tools.map((item, i) => i === idx ? e.target.value : item) } }))} className="flex-1 rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
+                    <button onClick={() => setData((prev) => ({ ...prev, profile: { ...prev.profile, tools: prev.profile.tools.filter((_, i) => i !== idx) } }))} className="px-3 text-xs text-red-300">Remove</button>
+                  </div>)}
                   <button onClick={() => setData((prev) => ({ ...prev, profile: { ...prev.profile, tools: [...(prev.profile.tools || []), "New tool"] } }))} className="px-3 py-1.5 rounded-full bg-white/10 text-xs">+ Add tool</button>
                 </div>
               )}
-
               {cmsPage === "contact" && (
                 <div className="space-y-3">
                   <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">Contact Details</div>
@@ -1803,7 +1786,6 @@ export default function App() {
                   </div>
                 </div>
               )}
-
 {cmsPage === "filmography" && (
 <>
 {/* Complete Filmography CMS */}
@@ -1911,9 +1893,10 @@ export default function App() {
   ))}
 </div>
 
-                {/* Awards CMS */}
+                
 </>
-)}ds" && (
+)}
+{cmsPage === "awards" && (
 <>
 {/* Awards CMS */}
                 <div className="pt-4 border-t border-white/10 space-y-4">
@@ -2018,9 +2001,10 @@ export default function App() {
                 ))}
               </div>
 
-              {/* JSON Import / Export */}
+              
 </>
-)} (
+)}
+{cmsPage === "experience" && (
 <>
 {/* JSON Import / Export */}
               <div className="pt-4 border-t border-white/10 space-y-4">
@@ -2098,27 +2082,25 @@ export default function App() {
                 ))}
               </div>
 
-              {/* JSON Import / Export */}
+              
 </>
 )}
-              {cmsPage === "education" && (
+{cmsPage === "education" && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-3">
                     <div className="text-[11px] uppercase tracking-[0.2em] text-white/45">Education ({(data.education || []).length})</div>
                     <button onClick={() => setData((prev) => ({ ...prev, education: [...(prev.education || []), { degree: "New qualification", period: "", school: "", note: "" }] }))} className="px-3 py-1.5 rounded-full bg-[#92ADA4] text-[#0D1311] text-[10px] uppercase tracking-[0.16em]">+ Add Education</button>
                   </div>
-                  {(data.education || []).map((edu, idx) => (
-                    <div key={idx} className="p-4 rounded-sm bg-white/[0.03] border border-white/10 space-y-2.5">
-                      <input value={edu.degree || ""} placeholder="Degree / Qualification" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, degree: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
-                      <input value={edu.school || ""} placeholder="Institution" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, school: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
-                      <input value={edu.period || ""} placeholder="Period" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, period: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
-                      <textarea rows={2} value={edu.note || ""} placeholder="Details" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, note: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
-                      <button onClick={() => setData((prev) => ({ ...prev, education: prev.education.filter((_, i) => i !== idx) }))} className="text-[10px] uppercase tracking-[0.15em] text-red-300">Remove education</button>
-                    </div>
-                  ))}
+                  {(data.education || []).map((edu, idx) => <div key={idx} className="p-4 rounded-sm bg-white/[0.03] border border-white/10 space-y-2.5">
+                    <input value={edu.degree || ""} placeholder="Degree / Qualification" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, degree: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
+                    <input value={edu.school || ""} placeholder="Institution" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, school: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
+                    <input value={edu.period || ""} placeholder="Period" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, period: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
+                    <textarea rows={2} value={edu.note || ""} placeholder="Details" onChange={(e) => setData((prev) => ({ ...prev, education: prev.education.map((item, i) => i === idx ? { ...item, note: e.target.value } : item) }))} className="w-full rounded-sm bg-black/50 border border-white/10 px-3 py-2 text-xs text-white" />
+                    <button onClick={() => setData((prev) => ({ ...prev, education: prev.education.filter((_, i) => i !== idx) }))} className="text-[10px] uppercase tracking-[0.15em] text-red-300">Remove education</button>
+                  </div>)}
                 </div>
               )}
-
+{/* JSON Import / Export */}
               <div className="pt-4 border-t border-white/10 flex flex-wrap gap-3">
                 <button
                   onClick={handleSavePortfolio}
@@ -2127,27 +2109,6 @@ export default function App() {
                 >
                   {savingPortfolio ? "Saving…" : "Save changes"}
                 </button>
-                <button
-                  onClick={handleExportJson}
-                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <IconDownload className="w-3.5 h-3.5" />
-                  Export JSON
-                </button>
-                <button
-                  onClick={() => jsonFileRef.current?.click()}
-                  className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <IconUpload className="w-3.5 h-3.5" />
-                  Import JSON
-                </button>
-                <input
-                  ref={jsonFileRef}
-                  type="file"
-                  accept=".json,application/json"
-                  className="hidden"
-                  onChange={handleImportJson}
-                />
               </div>
             </div>
           </div>
