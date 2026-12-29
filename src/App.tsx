@@ -1796,8 +1796,8 @@ export default function App() {
                       accept="image/jpeg,image/png,image/webp"
                       onChange={(e) => {
                         const file = e.target.files?.[0];
-                        if (file && file.size > 5 * 1024 * 1024) {
-                          showToast("Please choose an image smaller than 5 MB");
+                        if (file && file.size > 3 * 1024 * 1024) {
+                          showToast("Please choose an image smaller than 3 MB");
                           e.target.value = "";
                           return;
                         }
@@ -1812,7 +1812,7 @@ export default function App() {
                       }}
                       className="block w-full text-[10px] text-white/55 file:mr-3 file:rounded-full file:border-0 file:bg-white file:px-3 file:py-2 file:text-[10px] file:font-medium file:text-black"
                     />
-                    <p className="text-[10px] text-white/40">JPG, PNG or WebP. Maximum 5 MB. Remember to select “Save changes” below to publish.</p>
+                    <p className="text-[10px] text-white/40">JPG, PNG or WebP. Maximum 3 MB. Remember to select “Save changes” below to publish.</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
